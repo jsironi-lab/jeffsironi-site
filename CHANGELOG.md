@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Changed (2026-11-07)
+- Home hero photo replaced with a sharper cutout (`jeff-suit.webp`, 920px, 61 KB) cut from a
+  higher-resolution original; the old 397px `jeff-cutout.png` is removed.
+
 ### Changed (2026-11-05)
 - Search appearance: description is now "My corner of the internet."; no photo in search results
   (`max-image-preview:none`, headshot dropped from structured data, Googlebot-Image blocked from
