@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Fixed (2026-11-30)
+- One URL per page for Google: `trailingSlash: 'always'` and internal links go to `/mixtapes/`
+  instead of `/mixtapes`, which redirected (Search Console flagged a canonical mismatch).
+
 ### Changed (2026-11-07)
 - Home hero photo replaced with a sharper cutout (`jeff-suit.webp`, 920px, 61 KB) cut from a
   higher-resolution original; the old 397px `jeff-cutout.png` is removed.

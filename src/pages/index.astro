@@ -61,10 +61,10 @@ const bookingHref = site.bookingUrl || mailto('Let’s find a time to chat');
       </p>
       <ul class="arrow-list tile-list">
         {latestTapes.map((tape) => (
-          <li><a href={`/mixtapes#jmt-${String(tape.data.number).padStart(3, '0')}`}>{tape.data.title}</a></li>
+          <li><a href={`/mixtapes/#jmt-${String(tape.data.number).padStart(3, '0')}`}>{tape.data.title}</a></li>
         ))}
       </ul>
-      <a class="text-link tile-foot" href="/mixtapes">See the whole rack</a>
+      <a class="text-link tile-foot" href="/mixtapes/">See the whole rack</a>
     </section>
 
     <section class="tile tile-story">
