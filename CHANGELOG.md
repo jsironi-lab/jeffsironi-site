@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Changed (2026-12-01)
+- Pull requests now run a CI workflow (`.github/workflows/ci.yml`) that type checks and builds,
+  so Dependabot updates get tested before merging.
+- GitHub Actions updated: `checkout` v7, `setup-node` v7, `configure-pages` v6,
+  `upload-pages-artifact` v5, `deploy-pages` v5.
+- Dependabot skips TypeScript major updates: `astro check` does not support TypeScript 7 yet.
+
 ### Fixed (2026-11-30)
 - One URL per page for Google: `trailingSlash: 'always'` and internal links go to `/mixtapes/`
   instead of `/mixtapes`, which redirected (Search Console flagged a canonical mismatch).
