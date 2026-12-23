@@ -46,6 +46,8 @@ const rules = [
       <ul class="goals">
         <li>Catch things before they fall into the cracks.</li>
         <li>Do the sorting, so I don’t have to decide where everything goes.</li>
+        <li>Bring things back to me, so I don’t have to remember to look.</li>
+        <li>Keep my notes on my own computer.</li>
         <li>Last longer than a few weeks.</li>
       </ul>
     </section>
@@ -53,30 +55,51 @@ const rules = [
     <section>
       <h2 class="section-title">The first design</h2>
       <p>
-        The first version ran through Slack. I’d send a message with whatever was on my mind, like something I needed to
-        do, someone I should call, or a half-baked idea. AI would work out what kind of thing it was and file it in a
-        database. It all ran on its own server.
+        I’d send a message in Slack with whatever was on my mind, like something I needed to do, someone I should call,
+        or a half-baked idea. AI would work out what kind of thing it was and file it in a database on my laptop. If it
+        wasn’t sure, it set the note aside for me to check instead of guessing.
+      </p>
+      <p>
+        On weekday mornings, it sent me three things to do at most, with the hard one first. On Sundays, it looked back
+        at the week.
+      </p>
+      <p>
+        Then I kept adding to it. It could search my documents, suggest things to read, and repeat my chores. It even
+        checked the weather, so it wouldn’t tell me to mow the lawn in the rain.
       </p>
     </section>
 
     <section>
       <h2 class="section-title">What didn’t work</h2>
-      <p>
-        I’m not in Slack much these days. I’d built a whole system around an app I barely open. If I did it again, I’d
-        start with how I actually spend my day.
-      </p>
-      <p>I also couldn’t just open it up and look through everything myself, and I wanted that as a backup.</p>
+      <ul class="goals">
+        <li><strong>I built too much, too soon.</strong> By the second morning, I had all those extras and four real notes.</li>
+        <li><strong>My laptop goes to sleep.</strong> Everything ran on it, so only one of the first four weekday briefs showed up on time.</li>
+        <li><strong>I couldn’t see my own stuff.</strong> I wanted to open it up, look around, and change things myself. I had to go through Slack or Claude instead.</li>
+        <li><strong>I’m not in Slack much these days.</strong> I’d built a whole system around an app I barely open.</li>
+      </ul>
+      <p>If I did it again, I’d start with how I actually spend my day.</p>
     </section>
 
     <section>
       <h2 class="section-title">What I changed</h2>
       <p>
-        I moved everything to Notion, where I can see it all, and shut the old version down. Now I tell Claude what’s on
-        my mind, from my phone or my computer, and it files it for me.
+        I went back to Nate’s video and scored what I’d built against his advice. I’d missed some of the big ones, like
+        getting one thing working before adding the next. So I set most of the extras aside and moved my notes to Notion,
+        where I can see and edit everything. That meant giving up on keeping it all on my own computer. Being able to see
+        it mattered more.
       </p>
       <p>
-        I don’t have to remember to check it, either. Claude sends me a short brief on weekday mornings, checks in with
-        me in the evening, and looks back at the week with me on Sundays.
+        That version still needed Slack and a laptop that was awake. Less than two weeks later, I dropped both. Now I
+        tell Claude what’s on my mind, from my phone or my computer, and it files it in Notion.
+      </p>
+      <p>
+        Claude still sends me a short brief on weekday mornings and looks back at the week with me on Sundays. I added a
+        check-in every evening, and one of the questions is what I avoided that day. Whatever I say goes to the top of
+        the next brief.
+      </p>
+      <p>
+        It’s made mistakes along the way. One morning, it told me to do something I’d already done. It had read a note
+        about someone and turned it into a task. Now it can only pull from my actual tasks, projects, and follow-ups.
       </p>
     </section>
 
