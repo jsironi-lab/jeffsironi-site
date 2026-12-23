@@ -18,6 +18,7 @@ Then open http://localhost:4321.
 - `src/site.ts` holds your email, LinkedIn and booking link. Change them here once.
 - `src/pages/index.astro` is the home page.
 - `src/pages/mixtapes/index.astro` is the mixtapes page.
+- `src/pages/open-brain/index.astro` is the Open Brain case brief.
 - `src/content/mixtapes/` has one file per tape. The front matter holds the number, title, card blurb,
   spine color, Spotify link, optional Apple Music link and tracklist. The text below the front matter is
   the longer note shown when the tape is selected.

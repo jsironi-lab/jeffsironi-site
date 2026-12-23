@@ -9,12 +9,13 @@ interface Props {
 const { onDark = false } = Astro.props;
 
 const onHome = Astro.url.pathname === '/';
-const onMixtapes = Astro.url.pathname.startsWith('/mixtapes');
+const onProject = ['/mixtapes', '/open-brain'].some((path) => Astro.url.pathname.startsWith(path));
 
 const links = [
   { href: '/', label: 'Home', current: onHome },
+  { href: '/#questions', label: 'Questions', current: false },
   { href: '/#work', label: 'Work', current: false },
-  { href: '/#projects', label: 'Projects', current: onMixtapes },
+  { href: '/#projects', label: 'Projects', current: onProject },
   { href: '/#contact', label: 'Contact', current: false },
 ];
 ---

@@ -2,12 +2,38 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Hills from '../components/Hills.astro';
+import BrainArt from '../components/BrainArt.astro';
 import { site, mailto } from '../site';
 
 const latestTapes = (await getCollection('mixtapes')).sort((a, b) => b.data.number - a.data.number).slice(0, 3);
 
-const questions = [
-  'How do we make sure AI benefits all of humanity, not just the billionaires?',
+const workedOn = [
+  {
+    question: 'How do you turn a 10‑month process into 10 weeks?',
+    answer: [
+      'Building an online course usually took us about 10 months. In 2020, a university needed its entire undergraduate catalog online in about 10 weeks, and I led a team that worked with its faculty to get there.',
+      'We started by learning how involved faculty wanted to be, and the answers varied a lot. One process for everyone would have stalled, so we built different levels of support, from hands-on to hands-off, and let them choose.',
+      'Together, we launched more than 300 online courses for more than 3,500 students, so they could keep learning through the COVID shutdown.',
+    ],
+  },
+  {
+    question: 'If a team can handle four projects a week, what would it take to handle five without burning people out?',
+    answer: [
+      'I asked the team leads, because they were closest to the work. They came back with small, practical changes, like having some people specialize instead of everyone doing everything. We also got better at forecasting what was coming.',
+      'We didn’t get all the way to five, but capacity rose 15% and our busiest stretches became manageable.',
+    ],
+  },
+  {
+    question: 'What can I build with AI if I don’t code?',
+    answer: [
+      'So far: a website for my dad’s paintings, this site, and a productivity system that sorts my tasks and ideas for me. As a bonus, it gives Claude and ChatGPT a shared memory. I’m still finding out what else I can build this way.',
+    ],
+    link: { href: '#built-with-ai', text: 'See what I’ve made' },
+  },
+];
+
+const chewingOn = [
+  'Who gets left behind by AI, and what would it take to bring them along?',
   'How can analog media flourish in a hyper-digital age?',
   'Can we redefine “success” as happiness and helping others, not titles or money?',
 ];
@@ -15,112 +41,142 @@ const questions = [
 const bookingHref = site.bookingUrl || mailto('Let’s find a time to chat');
 ---
 
-<Base top="dusk">
+<Base top="dusk" title={`${site.name} | Questions about people, learning, and technology`}>
   <Fragment slot="hero">
     <section class="hero wrap">
       <div class="hero-text">
         <h1 class="hero-title">Hi, I’m Jeff.</h1>
-        <p>Welcome to my corner of the internet. I like helping people, tinkering with things, trivia, and pizza.</p>
-        <p>I use this space to experiment, collect projects I’m working on, and gather things that interest me.</p>
-        <a href="#work" class="hero-link">Here about work? Head this way →</a>
+        <p>I like asking questions and seeing what we can do with the answers.</p>
+        <div class="hero-actions">
+          <a class="btn btn-yellow" href="#questions">See what I’ve worked on</a>
+          <a class="btn btn-ghost" href="#work">Here about work?</a>
+        </div>
       </div>
       <img class="hero-photo" src="/images/jeff-suit.webp" alt="Jeff Sironi smiling, seated in a blue three-piece suit" width="920" height="920" />
     </section>
     <Hills />
   </Fragment>
 
-  <div class="bento wrap" id="projects">
-    <section class="tile tile-ohio">
-      <svg class="tile-art" viewBox="0 0 160 110" aria-hidden="true">
-        <path d="M6 96 L44 96 L54 70 L92 70 L102 88 L154 88" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-        <path d="M6 104 L154 104" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" />
-        <path d="M120 58 C120 40 96 40 96 58 C96 70 108 80 108 80 C108 80 120 70 120 58 Z" fill="var(--orange)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round" />
-        <circle cx="108" cy="57" r="5" fill="#FFFFFF" stroke="var(--ink)" stroke-width="2.5" />
-        <circle cx="40" cy="30" r="12" fill="var(--yellow)" stroke="var(--ink)" stroke-width="3" />
-      </svg>
-      <div>
-        <h2 class="label">Home base</h2>
-        <p>
-          I live in central Ohio with my family. I grew up outside Boston and landed in Ohio after stops in
-          Washington, DC, and Los Angeles.
-        </p>
-      </div>
-    </section>
-
-    <section class="tile tile-center tile-pizza">
-      <img class="pizza-art" src="/images/pizza-mark.png" alt="" width="238" height="200" />
-      <p>I love pizza.</p>
-    </section>
-
-    <section class="tile tile-tapes">
-      <img class="tape-art" src="/images/tape-side-1.png" alt="" width="1800" height="1152" loading="lazy" />
-      <h2 class="label">Mixtapes</h2>
-      <p>
-        I make playlists for people, moods, and moments. My favorite part is playing someone a song they’ve never
-        heard and watching them love it.
-      </p>
-      <ul class="arrow-list tile-list">
-        {latestTapes.map((tape) => (
-          <li><a href={`/mixtapes/#jmt-${String(tape.data.number).padStart(3, '0')}`}>{tape.data.title}</a></li>
+  <div class="home wrap">
+    <section id="questions" aria-labelledby="questions-title">
+      <h2 class="section-title" id="questions-title">Questions I’ve worked on</h2>
+      <div class="worked-on">
+        {workedOn.map(({ question, answer, link }) => (
+          <article class="tile worked">
+            <h3>{question}</h3>
+            <div class="worked-answer">
+              {answer.map((paragraph) => <p>{paragraph}</p>)}
+              {link && <p><a class="go-link" href={link.href}>{link.text}</a></p>}
+            </div>
+          </article>
         ))}
-      </ul>
-      <a class="text-link tile-foot" href="/mixtapes/">See the whole rack</a>
-    </section>
-
-    <section class="tile tile-story">
-      <div>
-        <h2 class="label">The why</h2>
-        <p>I enjoy helping people do cool things, big and small.</p>
-        <p>
-          Throughout my life, I’ve benefited from a handful of amazing people who believed in me more than I believed
-          in myself. They’re a big reason I care so much about helping other people now.
-        </p>
-        <p>These days I’m fortunate to pick the projects I work on, and I want them to have meaning and impact.</p>
       </div>
-      <img class="sketch-art" src="/images/jeff-sketch.png" alt="" width="900" height="1117" loading="lazy" />
     </section>
 
-    <section class="tile tile-center tile-trivia">
-      <svg class="icon-art" viewBox="0 0 80 80" aria-hidden="true">
-        <path d="M12 14 H68 A6 6 0 0 1 74 20 V50 A6 6 0 0 1 68 56 H34 L20 68 V56 H12 A6 6 0 0 1 6 50 V20 A6 6 0 0 1 12 14 Z" fill="var(--yellow)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round" />
-        <path d="M32 28 C32 18 48 18 48 28 C48 35 40 35 40 42" fill="none" stroke="var(--ink)" stroke-width="3.5" stroke-linecap="round" />
-        <circle cx="40" cy="49" r="2.4" fill="var(--ink)" />
-      </svg>
-      <p>I’m pretty good at Jeopardy! I know a little about a lot.</p>
-    </section>
-
-    <section class="tile tile-center tile-code">
-      <svg class="icon-art" viewBox="0 0 80 80" aria-hidden="true">
-        <rect x="6" y="12" width="68" height="54" rx="7" fill="var(--green)" stroke="var(--ink)" stroke-width="3" />
-        <path d="M6 26 H74" stroke="var(--ink)" stroke-width="3" />
-        <path d="M30 38 L22 46 L30 54 M50 38 L58 46 L50 54 M44 36 L36 56" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-      </svg>
-      <p>
-        I like building things, including AI tools and experiments. Most recently, I made
-        <a class="text-link" href="https://stephensironi.com">my dad’s painting portfolio</a>.
-      </p>
-    </section>
-
-    <section class="tile tile-explore">
-      <h2 class="label">Questions I’m chewing on</h2>
-      <ul class="questions">
-        {questions.map((question) => <li>{question}</li>)}
+    <section aria-labelledby="chewing-title">
+      <h2 class="section-title" id="chewing-title">Questions I’m chewing on</h2>
+      <ul class="chewing">
+        {chewingOn.map((question) => <li>{question}</li>)}
       </ul>
     </section>
 
-    <section class="tile tile-work" id="work">
+    <section class="tile work" id="work" aria-labelledby="work-title">
       <div class="work-main">
-        <h2 class="work-title">Need some help?</h2>
+        <h2 class="section-title" id="work-title">Here about work?</h2>
         <p>
           I’ve helped build the teams, programs, and systems that make new things work, especially where people,
           learning, and technology meet. If you’re working on something meaningful, I’d love to hear about it.
         </p>
-        <p class="work-open">Open to full-time roles, fractional and project work, advising, board service, and a good conversation.</p>
+        <p>
+          I’m looking for a full-time role. I’m also open to fractional and project work, advising, and board service.
+        </p>
       </div>
-      <div class="work-actions" id="contact">
-        <a class="btn btn-ink" href={bookingHref}>Book a 30-minute chat →</a>
+      <div class="work-actions">
+        <a class="btn btn-ink" href={bookingHref}>Book a 30-minute chat</a>
         <a class="btn btn-white" href={site.linkedin}>My background on LinkedIn</a>
-        <a class="text-link" href={mailto('Hi Jeff')}>{site.email}</a>
+      </div>
+    </section>
+
+    <section id="projects" aria-labelledby="projects-title">
+      <h2 class="section-title" id="projects-title">Projects</h2>
+      <h3 class="group-title" id="built-with-ai">Built with AI</h3>
+      <div class="projects">
+        <article class="tile project">
+          <img class="project-shot" src="/images/portfolio-preview.webp" alt="Home page of my dad’s painting website" width="1200" height="750" loading="lazy" />
+          <h4>My dad’s painting portfolio</h4>
+          <p>My dad paints everyday scenes, gatherings, and portraits. I used AI to build him a website to show them off.</p>
+          <p class="tile-foot"><a class="go-link" href="https://stephensironi.com">Visit stephensironi.com</a></p>
+        </article>
+
+        <article class="tile project">
+          <div class="art-frame"><BrainArt /></div>
+          <h4>Open Brain</h4>
+          <p>A productivity system where AI does the sorting, so I don’t have to.</p>
+          <p class="tile-foot"><a class="go-link" href="/open-brain/">Read how it works</a></p>
+        </article>
+      </div>
+
+      <h3 class="group-title">Made for fun</h3>
+      <article class="tile mixtapes">
+        <div class="art-frame">
+          <img class="tape-art" src="/images/tape-side-1.png" alt="" width="1800" height="1152" loading="lazy" />
+        </div>
+        <div class="mixtapes-text">
+          <h4>Mixtapes</h4>
+          <p>
+            I make playlists for people, moods, and moments. My favorite part is playing someone a song they’ve never
+            heard and watching them love it.
+          </p>
+          <ul class="tape-list">
+            {latestTapes.map((tape) => (
+              <li><a class="go-link" href={`/mixtapes/#jmt-${String(tape.data.number).padStart(3, '0')}`}>{tape.data.title}</a></li>
+            ))}
+          </ul>
+          <p class="tile-foot"><a class="go-link" href="/mixtapes/">See the whole rack</a></p>
+        </div>
+      </article>
+    </section>
+
+    <section aria-labelledby="about-title">
+      <h2 class="section-title" id="about-title">A bit about me</h2>
+      <div class="about">
+        <div class="tile about-tile">
+          <svg class="tile-art" viewBox="0 0 160 110" aria-hidden="true">
+            <path d="M6 96 L44 96 L54 70 L92 70 L102 88 L154 88" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M6 104 L154 104" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" />
+            <path d="M120 58 C120 40 96 40 96 58 C96 70 108 80 108 80 C108 80 120 70 120 58 Z" fill="var(--orange)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round" />
+            <circle cx="108" cy="57" r="5" fill="#FFFFFF" stroke="var(--ink)" stroke-width="2.5" />
+            <circle cx="40" cy="30" r="12" fill="var(--yellow)" stroke="var(--ink)" stroke-width="3" />
+          </svg>
+          <p>I live in central Ohio with my family. I grew up outside Boston and landed here after stops in Washington, DC, and Los Angeles. I’m also a dual US and Canadian citizen.</p>
+        </div>
+        <div class="tile about-tile">
+          <img class="pizza-art" src="/images/pizza-mark.png" alt="" width="238" height="200" loading="lazy" />
+          <p>I love pizza. If you’re ever in my neck of the woods, check out <a class="go-link" href="https://www.mohiopizzaco.com/">Mohio</a></p>
+        </div>
+        <div class="tile about-tile">
+          <svg class="icon-art" viewBox="0 0 80 80" aria-hidden="true">
+            <path d="M12 14 H68 A6 6 0 0 1 74 20 V50 A6 6 0 0 1 68 56 H34 L20 68 V56 H12 A6 6 0 0 1 6 50 V20 A6 6 0 0 1 12 14 Z" fill="var(--yellow)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round" />
+            <path d="M32 28 C32 18 48 18 48 28 C48 35 40 35 40 42" fill="none" stroke="var(--ink)" stroke-width="3.5" stroke-linecap="round" />
+            <circle cx="40" cy="49" r="2.4" fill="var(--ink)" />
+          </svg>
+          <p>I know a little about a lot, so I’m pretty good at Jeopardy! I’m less good at HORSE: I once played George Clooney and lost.</p>
+        </div>
+        <div class="tile about-why">
+          <p>
+            Throughout my life, I’ve benefited from a handful of amazing people who believed in me more than I believed
+            in myself. They’re a big reason I care so much about helping other people now.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="say-hi" id="contact" aria-labelledby="contact-title">
+      <h2 class="section-title" id="contact-title">Say hi</h2>
+      <p>Working on a question of your own, or have a song I should hear? Send me a note.</p>
+      <div class="say-hi-actions">
+        <a class="btn btn-ink" href={mailto('Hi Jeff')}>{site.email}</a>
+        <a class="btn btn-outline" href={bookingHref}>Book a 30-minute chat</a>
       </div>
     </section>
   </div>
@@ -128,155 +184,110 @@ const bookingHref = site.bookingUrl || mailto('Let’s find a time to chat');
 
 <style>
   .hero {
-    position: relative;
-    z-index: 1;
-    padding-top: 40px;
+    padding-top: 8px;
     display: flex;
     flex-wrap: wrap;
     align-items: flex-end;
     justify-content: space-between;
     gap: 24px;
   }
-  .hero-text { flex: 1 1 360px; padding-bottom: clamp(150px, 16vw, 220px); }
-  .hero-text p { margin: 16px 0 0; max-width: 44ch; color: #DCE6F7; }
-  .hero-text .hero-title + p { margin-top: 28px; }
+  /* Text and photo sit in front of the hills (z-index 2 in global.css). */
+  .hero-text { position: relative; z-index: 3; flex: 1 1 360px; padding-bottom: clamp(110px, 12vw, 160px); }
+  .hero-text p { margin: 22px 0 0; max-width: 24ch; font-size: clamp(21px, 2.2vw, 26px); line-height: 1.4; color: var(--on-navy); }
   .hero-title {
     font-weight: 700;
     font-size: clamp(48px, 7vw, 84px);
     line-height: 1;
     letter-spacing: -0.02em;
   }
-  .hero-link {
-    display: inline-block;
-    margin-top: 28px;
-    color: var(--on-navy);
-    font-weight: 600;
-    text-decoration-color: var(--glow);
-    text-decoration-thickness: 2px;
-    text-underline-offset: 5px;
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .btn-ghost { color: var(--on-navy); border-color: var(--on-navy); }
+  .btn-ghost:hover { background: var(--on-navy); color: var(--ink); }
+  .hero-photo {
+    position: relative;
+    z-index: 3;
+    flex: 0 0 auto;
+    width: min(400px, 40vw);
+    height: auto;
+    /* Softens the left edge, where the photo crops the chair. */
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 14%);
+    mask-image: linear-gradient(to right, transparent, #000 14%);
   }
-  .hero-link:hover { color: #FFFFFF; }
-  .hero-photo { flex: 0 0 auto; width: min(460px, 42vw); height: auto; margin-bottom: clamp(10px, 2.5vw, 30px); }
 
-  .bento {
-    padding-top: 72px;
-    padding-bottom: 96px;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-    grid-template-areas:
-      'ohio ohio pizza'
-      'tapes story story'
-      'tapes trivia code'
-      'explore explore explore'
-      'work work work';
-  }
-  .tile {
-    background: var(--tile);
-    border-radius: 22px;
-    padding: 30px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-  .tile p { margin: 0; }
-  .tile-center { align-items: center; text-align: center; }
-  .label {
-    margin: 0;
-    font-family: var(--font-body);
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--warm);
-  }
-  .text-link {
-    color: var(--ink);
-    font-weight: 600;
-    text-decoration-color: var(--glow);
-    text-decoration-thickness: 2px;
-    text-underline-offset: 4px;
-  }
-  .text-link:hover { color: var(--warm); }
+  .home { padding-top: 40px; padding-bottom: 88px; display: grid; gap: 80px; }
+  .home > * { min-width: 0; }
+  .section-title { margin-bottom: 24px; }
+  .home :is(.worked h3, h4) { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 26px; line-height: 1.2; letter-spacing: -0.01em; }
+  .home p { margin: 0; }
+  .home :is(h2, h3, h4) { text-wrap: balance; }
 
-  .tile-ohio { grid-area: ohio; flex-direction: row; align-items: center; gap: 28px; }
-  .tile-ohio .label { margin-bottom: 6px; }
-  .tile-art { flex: 0 0 160px; width: 160px; height: auto; }
-  .tile-pizza { grid-area: pizza; justify-content: center; }
-  .pizza-art { width: 104px; height: auto; }
-
-  .tile-tapes { grid-area: tapes; }
-  .tape-art { width: 100%; height: auto; transform: rotate(-4deg); margin: 4px 0 8px; }
-  .tile-list { margin-top: 6px; font-weight: 600; }
-  .tile-list a { color: var(--ink); text-decoration: none; }
-  .tile-list a:hover { color: var(--warm); text-decoration: underline; }
+  .tile { background: var(--tile); border-radius: 22px; padding: 30px; }
   .tile-foot { margin-top: auto; }
 
-  .tile-story { grid-area: story; flex-direction: row; align-items: center; gap: 28px; }
-  .tile-story .label { margin-bottom: 6px; }
-  .tile-story p + p { margin-top: 12px; }
-  .sketch-art { flex: 0 0 150px; width: 150px; height: auto; }
+  .worked-on { display: grid; gap: 16px; }
+  .worked { display: grid; grid-template-columns: 5fr 7fr; gap: 16px 48px; padding: 34px; }
+  .worked-answer { display: grid; gap: 12px; }
 
-  .tile-trivia { grid-area: trivia; }
-  .tile-code { grid-area: code; }
-  .icon-art { width: 72px; height: 72px; }
-
-  .tile-explore { grid-area: explore; }
-  .questions {
+  .chewing {
     list-style: none;
     margin: 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 12px 40px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px 40px;
     font-family: var(--font-display);
     font-weight: 500;
     font-size: 21px;
     line-height: 1.35;
   }
-  .questions li { display: flex; gap: 10px; }
-  .questions li::before { content: '→'; content: '→' / ''; color: var(--warm); }
+  .chewing li { padding-top: 16px; border-top: 3px solid var(--glow); }
 
-  .tile-work {
-    grid-area: work;
-    background: var(--tile-strong);
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 28px 56px;
-    padding: 40px;
-  }
+  .work { background: var(--tile-strong); display: flex; flex-wrap: wrap; align-items: center; gap: 28px 56px; padding: 40px; }
   .work-main { flex: 1 1 460px; }
-  .work-title { font-weight: 700; font-size: 40px; line-height: 1.05; letter-spacing: -0.01em; margin-bottom: 12px; }
-  .work-main p { max-width: 54ch; }
-  .work-main .work-open { margin-top: 18px; font-size: 16px; color: var(--ink-soft); }
-  .work-actions { flex: 0 1 280px; display: flex; flex-direction: column; gap: 12px; justify-content: center; text-align: center; }
+  .work-main .section-title { margin-bottom: 14px; }
+  .work-main p { max-width: 56ch; }
+  .work-main p + p { margin-top: 14px; }
+  .work-actions { flex: 0 1 300px; display: grid; gap: 12px; }
+
+  .group-title { margin: 0 0 16px; font-weight: 700; font-size: 22px; color: var(--warm); }
+  .projects + .group-title { margin-top: 36px; }
+  .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .project { display: flex; flex-direction: column; gap: 12px; }
+  .project-shot, .art-frame { width: 100%; height: auto; aspect-ratio: 8 / 5; border-radius: 12px; margin-bottom: 8px; }
+  .art-frame { display: grid; place-items: center; background: var(--tile-strong); overflow: hidden; }
+  .art-frame :global(.brain-art) { width: 84%; height: auto; }
+  .mixtapes { display: grid; grid-template-columns: 5fr 7fr; align-items: center; gap: 20px 40px; }
+  .mixtapes .art-frame { margin-bottom: 0; }
+  .mixtapes-text { display: grid; gap: 12px; }
+  .tape-art { width: 78%; height: auto; transform: rotate(-4deg); }
+  .tape-list { list-style: none; margin: 0 0 6px; padding: 0; display: grid; gap: 8px; }
+
+  .about { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; font-size: 16px; }
+  .about-tile { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 24px; text-align: center; }
+  .about-tile :is(svg, img) { width: auto; height: 64px; }
+  .about-why { grid-column: 1 / -1; padding: 24px 30px; text-align: center; }
+  .about .about-why p { max-width: 75ch; margin-inline: auto; text-wrap: balance; }
+
+  .say-hi .section-title { margin-bottom: 12px; }
+  .say-hi-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
 
   @media (max-width: 760px) {
     .hero { padding-top: 0; flex-direction: column; align-items: stretch; gap: 0; }
     .hero-photo {
       order: -1;
       align-self: flex-end;
-      width: min(330px, 86%);
+      width: min(300px, 78%);
       /* Bleeds off the right edge on purpose; the hero clips it. */
-      margin: 0 -72px -84px 0;
+      margin: 0 -60px -84px 0;
       -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 92%);
       mask-image: linear-gradient(to bottom, #000 62%, transparent 92%);
     }
-    .hero-text { position: relative; flex-basis: auto; padding-bottom: 170px; }
+    .hero-text { flex-basis: auto; padding-bottom: 120px; }
     .hero-title { font-size: 56px; text-shadow: 0 2px 18px rgba(18, 28, 58, 0.6); }
-    .bento {
-      padding-top: 48px;
-      padding-bottom: 64px;
-      grid-template-columns: 1fr;
-      grid-template-areas: 'ohio' 'pizza' 'story' 'tapes' 'trivia' 'code' 'explore' 'work';
-    }
-    .tile { padding: 24px; }
-    .tile-ohio { flex-direction: column; align-items: center; text-align: center; }
-    .tile-art { flex-basis: auto; width: 140px; }
-    .tile-story { flex-direction: column; align-items: flex-start; }
-    .sketch-art { order: -1; align-self: center; width: 110px; flex-basis: auto; }
-    .tile-work { padding: 28px 24px; }
-    .work-title { font-size: 32px; }
-    .work-actions { flex-basis: 100%; }
+    .home { padding-top: 36px; padding-bottom: 56px; gap: 60px; }
+    .home :is(.worked h3, h4) { font-size: 23px; }
+    .tile, .worked, .work { padding: 24px; }
+    .worked, .projects, .mixtapes, .chewing, .about { grid-template-columns: 1fr; }
+    .work-main, .work-actions { flex-basis: 100%; }
   }
 </style>
