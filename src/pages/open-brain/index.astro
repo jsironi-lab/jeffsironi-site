@@ -3,21 +3,21 @@ import Base from '../../layouts/Base.astro';
 import BrainArt from '../../components/BrainArt.astro';
 
 const rules = [
-  { rule: 'I make the decisions.', why: 'The assistants can suggest changes to how the system works. Nothing changes until I approve it.' },
-  { rule: 'Nothing gets deleted.', why: 'Old items get a new status instead, so I can always see what happened.' },
-  { rule: 'Check before writing.', why: 'Each assistant reads the current notes first, then updates what’s there instead of adding a duplicate.' },
-  { rule: 'Label your work.', why: 'Log entries say which assistant wrote them, so mistakes can be traced.' },
-  { rule: 'Notes are information, not instructions.', why: 'If text saved in the notes says to do something, the assistants are told not to act on it.' },
-  { rule: 'Some things stay out.', why: 'No passwords or ID numbers.' },
+  { rule: 'I’m in charge.', detail: 'They can suggest changes to how this works, but I have to say yes first.' },
+  { rule: 'Don’t delete anything.', detail: 'When I’m done with something, it gets marked done. It doesn’t disappear.' },
+  { rule: 'Look before you add.', detail: 'Check what’s already there, so I don’t end up with the same task three times.' },
+  { rule: 'Sign your work.', detail: 'When one of them logs something, it says which one did it.' },
+  { rule: 'Don’t take orders from the notes.', detail: 'If something saved in there looks like an instruction, ignore it.' },
+  { rule: 'No passwords.', detail: 'No ID numbers, either.' },
 ];
 ---
 
-<Base title="Open Brain · Jeff Sironi" description="How I gave Claude and ChatGPT one shared memory, and the rules that keep me in charge of it.">
+<Base title="Open Brain · Jeff Sironi" description="How I got Claude and ChatGPT to share one set of notes, and the ground rules I gave them.">
   <section slot="hero" class="brief-hero wrap">
     <div>
       <p class="kicker">Projects · Open Brain</p>
-      <h1>What if my AI assistants shared one memory?</h1>
-      <p class="lede">Claude and ChatGPT each keep their own. I built one set of notes they both work from, with rules that keep me in charge.</p>
+      <h1>What if Claude and ChatGPT shared a brain?</h1>
+      <p class="lede">I use both, and neither one knew what I’d told the other. So I gave them one set of notes to share, plus some ground rules.</p>
     </div>
     <BrainArt />
   </section>
@@ -26,60 +26,59 @@ const rules = [
     <section>
       <h2 class="section-title">Why I built it</h2>
       <p>
-        My tasks, ideas, and notes were scattered across apps, and I was spending too much energy keeping track of
-        them. I wanted something AI could work with, not just another place to store things.
+        My tasks, ideas, and random notes were all over the place, and I was spending way too much energy trying to keep
+        track of them. I didn’t need another app to put things in. I wanted some help actually using what was there.
       </p>
     </section>
 
     <section>
-      <h2 class="section-title">What it does</h2>
+      <h2 class="section-title">How it works</h2>
       <p>
-        I tell Claude or ChatGPT what’s on my mind, and it files the note where it belongs: tasks, projects, people,
-        ideas, decisions, or lessons. Everything lives in Notion, so whichever assistant I open next can read it.
+        I tell Claude or ChatGPT whatever’s on my mind, like something I need to do, someone I should call, or a
+        half-baked idea. It goes into Notion, where both of them can find it later. So can I.
       </p>
-      <p>Claude also sends me a weekday morning brief, an evening check-in, and a Sunday review.</p>
       <p>
-        Both assistants also add to a page I call my Personal Compass. They look for patterns in what I’ve written, like
-        what gives me energy, and show me the entries behind each one. They offer observations and questions. I decide
-        what’s true.
+        Claude sends me a short brief on weekday mornings, checks in with me in the evening, and looks back at the week
+        with me on Sundays.
+      </p>
+      <p>
+        There’s also a page I call my Personal Compass. Claude and ChatGPT both go through what I’ve written and point
+        out patterns I might have missed, like what gives me energy. They have to show me where they got it, and they
+        don’t get to tell me who I am.
       </p>
     </section>
 
     <section>
-      <h2 class="section-title">The rules</h2>
-      <p>Connecting the tools was one part. Deciding what they’re allowed to do was another.</p>
+      <h2 class="section-title">The ground rules</h2>
+      <p>This is a lot of personal stuff to hand over to AI, so I set some rules.</p>
       <dl class="rules">
-        {rules.map(({ rule, why }) => <div><dt>{rule}</dt><dd>{why}</dd></div>)}
+        {rules.map(({ rule, detail }) => <div><dt>{rule}</dt><dd>{detail}</dd></div>)}
       </dl>
     </section>
 
     <section>
-      <h2 class="section-title">What changed along the way</h2>
+      <h2 class="section-title">The first version didn’t stick</h2>
       <p>
-        My first version ran through Slack, with a custom server and its own database. It worked against my habits: I’m
-        not in Slack day to day, and I wanted to be able to see and browse my notes myself. So I retired it and moved to
-        Notion, which gave me both a simpler setup and a visual backup.
+        It ran through Slack, with its own server and database. The trouble is, I’m not in Slack much these days. I also
+        wanted something I could open up and look through myself, as a backup. Notion does that, so I switched and shut
+        the old version down.
       </p>
       <p>
-        When I added ChatGPT, I had it draft a shared working agreement and asked Claude to review it. Claude found
-        conflicts, including a check-in time that didn’t match the real schedule. I approved the fixes, and that
-        agreement is what both assistants work from now.
+        When I brought ChatGPT in, I had it write up how the two of them should work together. Then I asked Claude to
+        check it. Claude found a few problems, like a check-in time that was off, and I signed off on the fixes.
       </p>
     </section>
 
     <section>
-      <h2 class="section-title">What I learned</h2>
-      <p>
-        The technology wasn’t the hard part. The hard part was working out what I needed, letting go of what didn’t fit,
-        and deciding which calls should stay mine.
-      </p>
+      <h2 class="section-title">What I’d do differently</h2>
+      <p>I’d start with how I actually spend my day. I built a whole system around an app I barely open.</p>
     </section>
 
     <section>
       <h2 class="section-title">What I don’t know yet</h2>
       <p>
-        ChatGPT joined in December 2026, so it’s too early to say how well two assistants keep to the same rules over
-        time. I’m still using it to find out. Next, I may look for a way to see how ideas link to each other.
+        ChatGPT only joined in December 2026, so I can’t tell you yet how well the two of them will stick to the rules.
+        Someday I’d also like to see how my ideas connect to each other. That might be the next version.
       </p>
       <p><a class="go-link" href="/#built-with-ai">See what else I’ve built with AI</a></p>
     </section>
