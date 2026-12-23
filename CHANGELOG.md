@@ -8,7 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed (2026-12-23)
 - Home page rebuilt around questions: a shorter hero with two buttons, then "Questions I've worked on",
-  "Questions I'm chewing on", "Here about work?", Projects, a smaller "A bit about me", and "Say hi".
+  "What I'm still chewing on", "Here about work?", Projects, a smaller "A bit about me", and "Say hi".
 - The lead open question is now who gets left behind by AI.
 - New page: `/open-brain/`, a short case brief. Projects now has "Built with AI" and "Made for fun" groups.
 - My dad's painting portfolio is a featured project with a preview image; the footer links to it in
