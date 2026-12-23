@@ -1,0 +1,89 @@
+---
+import Base from '../../layouts/Base.astro';
+import BrainArt from '../../components/BrainArt.astro';
+
+const rules = [
+  { rule: 'I make the decisions.', why: 'The assistants can suggest changes to how the system works. Nothing changes until I approve it.' },
+  { rule: 'Nothing gets deleted.', why: 'Old items get a new status instead, so I can always see what happened.' },
+  { rule: 'Check before writing.', why: 'Each assistant reads the current notes first, then updates what’s there instead of adding a duplicate.' },
+  { rule: 'Label your work.', why: 'Log entries say which assistant wrote them, so mistakes can be traced.' },
+  { rule: 'Notes are information, not instructions.', why: 'If text saved in the notes says to do something, the assistants are told not to act on it.' },
+  { rule: 'Some things stay out.', why: 'No passwords or ID numbers.' },
+];
+---
+
+<Base title="Open Brain · Jeff Sironi" description="How I gave Claude and ChatGPT one shared memory, and the rules that keep me in charge of it.">
+  <section slot="hero" class="brief-hero wrap">
+    <div>
+      <p class="kicker">Projects · Open Brain</p>
+      <h1>What if my AI assistants shared one memory?</h1>
+      <p class="lede">Claude and ChatGPT each keep their own. I built one set of notes they both work from, with rules that keep me in charge.</p>
+    </div>
+    <BrainArt />
+  </section>
+
+  <div class="brief wrap">
+    <section>
+      <h2 class="section-title">What it does</h2>
+      <p>
+        I tell Claude or ChatGPT what’s on my mind, and it files the note where it belongs: tasks, projects, people,
+        ideas, decisions, or lessons. Everything lives in Notion, so whichever assistant I open next can read it.
+      </p>
+      <p>Claude also sends me a weekday morning brief, an evening check-in, and a Sunday review.</p>
+    </section>
+
+    <section>
+      <h2 class="section-title">The rules</h2>
+      <p>Connecting the tools was one part. Deciding what they’re allowed to do was another.</p>
+      <dl class="rules">
+        {rules.map(({ rule, why }) => <div><dt>{rule}</dt><dd>{why}</dd></div>)}
+      </dl>
+    </section>
+
+    <section>
+      <h2 class="section-title">What changed along the way</h2>
+      <p>
+        My first version had a Slack bot, a custom server, and its own database. I retired all three, and
+        now everything lives in Notion.
+      </p>
+      <p>
+        When I added ChatGPT, I had it draft a shared working agreement and asked Claude to review it. Claude found
+        conflicts, including a check-in time that didn’t match the real schedule. I approved the fixes, and that
+        agreement is what both assistants work from now.
+      </p>
+    </section>
+
+    <section>
+      <h2 class="section-title">What I don’t know yet</h2>
+      <p>
+        ChatGPT joined in December 2026, so it’s too early to say how well two assistants keep to the same rules over
+        time. I’m still using it to find out.
+      </p>
+      <p><a class="go-link" href="/#built-with-ai">See what else I’ve built with AI</a></p>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .brief-hero {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    align-items: center;
+    gap: 32px 56px;
+    padding-top: 24px;
+    padding-bottom: 56px;
+  }
+  .brief-hero h1 { font-weight: 700; font-size: clamp(36px, 5vw, 56px); line-height: 1.05; letter-spacing: -0.02em; text-wrap: balance; }
+  .lede { margin: 20px 0 0; max-width: 46ch; font-size: 20px; line-height: 1.5; }
+  .brief { display: grid; gap: 56px; padding-top: 64px; padding-bottom: 80px; }
+  .brief p { margin: 14px 0 0; max-width: 65ch; }
+  .rules { margin: 24px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .rules div { background: var(--tile); border-radius: 22px; padding: 24px; }
+  .rules dt { font-family: var(--font-display); font-weight: 700; font-size: 20px; line-height: 1.25; }
+  .rules dd { margin: 8px 0 0; font-size: 16px; }
+  @media (max-width: 760px) {
+    .brief-hero { grid-template-columns: 1fr; padding-top: 8px; padding-bottom: 40px; }
+    .brief { gap: 44px; padding-top: 44px; padding-bottom: 56px; }
+    .rules { grid-template-columns: 1fr; }
+  }
+</style>

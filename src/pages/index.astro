@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Hills from '../components/Hills.astro';
+import BrainArt from '../components/BrainArt.astro';
 import { site, mailto } from '../site';
 
 const latestTapes = (await getCollection('mixtapes')).sort((a, b) => b.data.number - a.data.number).slice(0, 3);
@@ -25,9 +26,9 @@ const workedOn = [
   {
     question: 'What can I build with AI if I don’t code?',
     answer: [
-      'So far: a website for my dad’s paintings, this site, and a shared memory that connects several AI platforms, so they can all work from the same notes and ideas. I’m still finding out what else I can build this way.',
+      'So far: a website for my dad’s paintings, this site, and a shared memory that connects Claude and ChatGPT, so they both work from the same notes and ideas. I’m still finding out what else I can build this way.',
     ],
-    link: { href: '#projects', text: 'See what I’ve made' },
+    link: { href: '#built-with-ai', text: 'See what I’ve made' },
   },
 ];
 
@@ -98,19 +99,30 @@ const bookingHref = site.bookingUrl || mailto('Let’s find a time to chat');
 
     <section id="projects" aria-labelledby="projects-title">
       <h2 class="section-title" id="projects-title">Projects</h2>
+      <h3 class="group-title" id="built-with-ai">Built with AI</h3>
       <div class="projects">
         <article class="tile project">
           <img class="project-shot" src="/images/portfolio-preview.webp" alt="Home page of my dad’s painting website" width="1200" height="750" loading="lazy" />
-          <h3>My dad’s painting portfolio</h3>
+          <h4>My dad’s painting portfolio</h4>
           <p>My dad paints everyday scenes, gatherings, and portraits. I used AI to build him a website with a gallery for each.</p>
           <p class="tile-foot"><a class="go-link" href="https://stephensironi.com">Visit stephensironi.com</a></p>
         </article>
 
         <article class="tile project">
-          <div class="tape-frame">
-            <img class="tape-art" src="/images/tape-side-1.png" alt="" width="1800" height="1152" loading="lazy" />
-          </div>
-          <h3>Mixtapes</h3>
+          <div class="art-frame"><BrainArt /></div>
+          <h4>Open Brain</h4>
+          <p>One shared memory for Claude and ChatGPT, with rules that keep me in charge of what they can change.</p>
+          <p class="tile-foot"><a class="go-link" href="/open-brain/">Read how it works</a></p>
+        </article>
+      </div>
+
+      <h3 class="group-title">Made for fun</h3>
+      <article class="tile mixtapes">
+        <div class="art-frame">
+          <img class="tape-art" src="/images/tape-side-1.png" alt="" width="1800" height="1152" loading="lazy" />
+        </div>
+        <div class="mixtapes-text">
+          <h4>Mixtapes</h4>
           <p>
             I make playlists for people, moods, and moments. My favorite part is playing someone a song they’ve never
             heard and watching them love it.
@@ -121,8 +133,8 @@ const bookingHref = site.bookingUrl || mailto('Let’s find a time to chat');
             ))}
           </ul>
           <p class="tile-foot"><a class="go-link" href="/mixtapes/">See the whole rack</a></p>
-        </article>
-      </div>
+        </div>
+      </article>
     </section>
 
     <section aria-labelledby="about-title">
@@ -205,9 +217,9 @@ const bookingHref = site.bookingUrl || mailto('Let’s find a time to chat');
   .home { padding-top: 40px; padding-bottom: 88px; display: grid; gap: 80px; }
   .home > * { min-width: 0; }
   .section-title { margin-bottom: 24px; }
-  .home h3 { font-weight: 700; font-size: 26px; line-height: 1.2; letter-spacing: -0.01em; }
+  .home :is(.worked h3, h4) { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 26px; line-height: 1.2; letter-spacing: -0.01em; }
   .home p { margin: 0; }
-  .home :is(h2, h3) { text-wrap: balance; }
+  .home :is(h2, h3, h4) { text-wrap: balance; }
 
   .tile { background: var(--tile); border-radius: 22px; padding: 30px; }
   .tile-foot { margin-top: auto; }
@@ -237,10 +249,16 @@ const bookingHref = site.bookingUrl || mailto('Let’s find a time to chat');
   .work-main p + p { margin-top: 14px; }
   .work-actions { flex: 0 1 300px; display: grid; gap: 12px; }
 
+  .group-title { margin: 0 0 16px; font-weight: 700; font-size: 22px; color: var(--warm); }
+  .projects + .group-title { margin-top: 36px; }
   .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
   .project { display: flex; flex-direction: column; gap: 12px; }
-  .project-shot, .tape-frame { width: 100%; height: auto; aspect-ratio: 8 / 5; border-radius: 12px; margin-bottom: 8px; }
-  .tape-frame { display: grid; place-items: center; background: var(--tile-strong); overflow: hidden; }
+  .project-shot, .art-frame { width: 100%; height: auto; aspect-ratio: 8 / 5; border-radius: 12px; margin-bottom: 8px; }
+  .art-frame { display: grid; place-items: center; background: var(--tile-strong); overflow: hidden; }
+  .art-frame :global(.brain-art) { width: 84%; height: auto; }
+  .mixtapes { display: grid; grid-template-columns: 5fr 7fr; align-items: center; gap: 20px 40px; }
+  .mixtapes .art-frame { margin-bottom: 0; }
+  .mixtapes-text { display: grid; gap: 12px; }
   .tape-art { width: 78%; height: auto; transform: rotate(-4deg); }
   .tape-list { list-style: none; margin: 0 0 6px; padding: 0; display: grid; gap: 8px; }
 
@@ -267,9 +285,9 @@ const bookingHref = site.bookingUrl || mailto('Let’s find a time to chat');
     .hero-text { flex-basis: auto; padding-bottom: 120px; }
     .hero-title { font-size: 56px; text-shadow: 0 2px 18px rgba(18, 28, 58, 0.6); }
     .home { padding-top: 36px; padding-bottom: 56px; gap: 60px; }
-    .home h3 { font-size: 23px; }
+    .home :is(.worked h3, h4) { font-size: 23px; }
     .tile, .worked, .work { padding: 24px; }
-    .worked, .projects, .chewing, .about { grid-template-columns: 1fr; }
+    .worked, .projects, .mixtapes, .chewing, .about { grid-template-columns: 1fr; }
     .work-main, .work-actions { flex-basis: 100%; }
   }
 </style>
