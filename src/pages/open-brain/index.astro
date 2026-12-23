@@ -12,12 +12,12 @@ const rules = [
 ];
 ---
 
-<Base title="Open Brain · Jeff Sironi" description="How I got Claude and ChatGPT to share one set of notes, and the ground rules I gave them.">
+<Base title="Open Brain · Jeff Sironi" description="How I built a productivity system where AI does the sorting, and the ground rules I gave it.">
   <section slot="hero" class="brief-hero wrap">
     <div>
       <p class="kicker">Projects · Open Brain</p>
-      <h1>What if Claude and ChatGPT shared a brain?</h1>
-      <p class="lede">I use both, and neither one knew what I’d told the other. So I gave them one set of notes to share, plus some ground rules.</p>
+      <h1>What if AI did the filing?</h1>
+      <p class="lede">I wanted a productivity system that worked for me, so I handed the sorting over to AI.</p>
     </div>
     <BrainArt />
   </section>
@@ -26,20 +26,38 @@ const rules = [
     <section>
       <h2 class="section-title">Why I built it</h2>
       <p>
-        My tasks, ideas, and random notes were all over the place, and I was spending way too much energy trying to keep
-        track of them. I didn’t need another app to put things in. I wanted some help actually using what was there.
+        The idea came from Nate B. Jones, who <a class="text-link" href="https://natesnewsletter.substack.com/p/grab-the-system-that-closes-open">writes about why productivity systems stall out</a>. You have to decide where everything goes, usually when you have the least time to think about it.
       </p>
+      <p>AI can do that part for me. So I built a system where it does.</p>
     </section>
 
     <section>
       <h2 class="section-title">How it works</h2>
       <p>
-        I tell Claude or ChatGPT whatever’s on my mind, like something I need to do, someone I should call, or a
-        half-baked idea. It goes into Notion, where both of them can find it later. So can I.
+        I say whatever’s on my mind, like something I need to do, someone I should call, or a half-baked idea. AI works
+        out what kind of thing it is and files it in Notion. I don’t have to think about where it goes.
       </p>
       <p>
         Claude sends me a short brief on weekday mornings, checks in with me in the evening, and looks back at the week
         with me on Sundays.
+      </p>
+    </section>
+
+    <section>
+      <h2 class="section-title">The first version didn’t stick</h2>
+      <p>
+        It ran through Slack, with its own server and database. The trouble is, I’m not in Slack much these days. I also
+        wanted something I could open up and look through myself, as a backup. Notion does that, so I switched and shut
+        the old version down.
+      </p>
+    </section>
+
+    <section>
+      <h2 class="section-title">The bonus: a shared memory</h2>
+      <p>
+        Because everything lives in Notion, I could connect ChatGPT as well as Claude, and now they both work from the
+        same notes. I had ChatGPT write up how the two of them should work together, then asked Claude to check
+        it. Claude found a few problems, like a check-in time that was off, and I signed off on the fixes.
       </p>
       <p>
         There’s also a page I call my Personal Compass. Claude and ChatGPT both go through what I’ve written and point
@@ -54,19 +72,6 @@ const rules = [
       <dl class="rules">
         {rules.map(({ rule, detail }) => <div><dt>{rule}</dt><dd>{detail}</dd></div>)}
       </dl>
-    </section>
-
-    <section>
-      <h2 class="section-title">The first version didn’t stick</h2>
-      <p>
-        It ran through Slack, with its own server and database. The trouble is, I’m not in Slack much these days. I also
-        wanted something I could open up and look through myself, as a backup. Notion does that, so I switched and shut
-        the old version down.
-      </p>
-      <p>
-        When I brought ChatGPT in, I had it write up how the two of them should work together. Then I asked Claude to
-        check it. Claude found a few problems, like a check-in time that was off, and I signed off on the fixes.
-      </p>
     </section>
 
     <section>
@@ -97,6 +102,8 @@ const rules = [
   .brief-hero h1 { font-weight: 700; font-size: clamp(36px, 5vw, 56px); line-height: 1.05; letter-spacing: -0.02em; text-wrap: balance; }
   .lede { margin: 20px 0 0; max-width: 46ch; font-size: 20px; line-height: 1.5; }
   .brief { display: grid; gap: 56px; padding-top: 64px; padding-bottom: 80px; }
+  .text-link { color: var(--ink); font-weight: 600; text-decoration-color: var(--glow); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .text-link:hover { color: var(--warm); }
   .brief p { margin: 14px 0 0; max-width: 65ch; }
   .rules { margin: 24px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
   .rules div { background: var(--tile); border-radius: 22px; padding: 24px; }
