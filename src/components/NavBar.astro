@@ -13,6 +13,7 @@ const onMixtapes = Astro.url.pathname.startsWith('/mixtapes');
 
 const links = [
   { href: '/', label: 'Home', current: onHome },
+  { href: '/#questions', label: 'Questions', current: false },
   { href: '/#work', label: 'Work', current: false },
   { href: '/#projects', label: 'Projects', current: onMixtapes },
   { href: '/#contact', label: 'Contact', current: false },

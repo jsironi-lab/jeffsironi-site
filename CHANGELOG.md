@@ -6,6 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Changed (2026-12-23)
+- Home page rebuilt around questions: a shorter hero with two buttons, then "Questions I've worked on",
+  "Questions I'm chewing on", "Here about work?", Projects, a smaller "A bit about me", and "Say hi".
+- The lead open question is now who gets left behind by AI.
+- My dad's painting portfolio is a featured project with a preview image; the footer links to it in
+  place of "Vibe coding".
+- Contact has its own section, the menu gained Questions, and the home page has a fuller browser title.
+- Project links share one style (`.go-link`), and keyboard focus is visible on dark backgrounds.
+
 ### Fixed (2026-11-30)
 - One URL per page for Google: `trailingSlash: 'always'` and internal links go to `/mixtapes/`
   instead of `/mixtapes`, which redirected (Search Console flagged a canonical mismatch).

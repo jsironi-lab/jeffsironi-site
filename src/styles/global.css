@@ -49,6 +49,7 @@ img { max-width: 100%; display: block; }
 a { color: var(--accent); }
 a:hover { color: var(--accent-hover); }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.dusk :focus-visible, .site-footer :focus-visible { outline-color: var(--yellow); }
 
 h1, h2, h3 { font-family: var(--font-display); margin: 0; }
 
@@ -74,6 +75,17 @@ h1, h2, h3 { font-family: var(--font-display); margin: 0; }
   font-size: 14px;
   color: var(--ink-soft);
 }
+
+/* Link to a project or page: same underline and arrow everywhere */
+.go-link {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration-color: var(--glow);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.go-link::after { content: ' →'; content: ' →' / ''; }
+.go-link:hover { color: var(--warm); text-decoration-color: currentColor; }
 
 /* Buttons */
 .btn {
@@ -258,6 +270,7 @@ h1, h2, h3 { font-family: var(--font-display); margin: 0; }
     box-shadow: 0 14px 34px rgba(16, 24, 51, 0.28);
   }
   .site-header.is-open .site-nav { display: flex; }
+  .dusk .site-nav a:focus-visible { outline-color: var(--accent); }
   .site-nav a, .dusk .site-nav a, .dusk .site-nav a:hover {
     color: var(--ink);
     padding: 12px 0;
