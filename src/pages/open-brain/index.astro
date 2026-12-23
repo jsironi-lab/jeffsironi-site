@@ -112,7 +112,10 @@ const rules = [
         same notes. I had ChatGPT write up how the two of them should work together, then asked Claude to check
         it. Claude found a few problems, like a check-in time that was off, and I signed off on the fixes.
       </p>
-      <p>It’s scalable, too. If I want to add another AI tool, I can give it access to the same database very easily.</p>
+      <p>
+        My notes aren’t tied to one AI tool anymore. If another one comes along that can connect to Notion, I don’t have
+        to start from scratch.
+      </p>
       <p>
         There’s also a page I call my Personal Compass. Claude and ChatGPT both go through what I’ve written and point
         out patterns I might have missed, like what gives me energy. They have to show me where they got it, and they
@@ -126,6 +129,10 @@ const rules = [
       <dl class="rules">
         {rules.map(({ rule, detail }) => <div><dt>{rule}</dt><dd>{detail}</dd></div>)}
       </dl>
+      <p>
+        These are only instructions. Nothing technically stops an AI from breaking them, so part of the experiment is
+        seeing how well they stick.
+      </p>
     </section>
 
     <section>
@@ -143,8 +150,12 @@ const rules = [
     <section>
       <h2 class="section-title">What I don’t know yet</h2>
       <p>
-        ChatGPT only joined in December 2026, so I can’t tell you yet how well the two of them will stick to the rules.
+        ChatGPT only joined in December 2026, so I can’t tell you yet how well the two of them will follow the rules.
         Someday I’d also like to see how my ideas connect to each other. That might be the next version.
+      </p>
+      <p>
+        I started this because things kept falling through the cracks. Now I’m curious whether AI can help me notice
+        things about how I work and spend my time that I’d otherwise miss.
       </p>
       <p><a class="go-link" href="/#built-with-ai">See what else I’ve built with AI</a></p>
     </section>
