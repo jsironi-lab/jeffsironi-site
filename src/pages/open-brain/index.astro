@@ -42,23 +42,41 @@ const rules = [
     </section>
 
     <section>
-      <h2 class="section-title">How it works</h2>
+      <h2 class="section-title">What I wanted it to do</h2>
+      <ul class="goals">
+        <li>Catch things before they fall into the cracks.</li>
+        <li>Do the sorting, so I don’t have to decide where everything goes.</li>
+        <li>Last longer than a few weeks.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 class="section-title">The first design</h2>
       <p>
-        I say whatever’s on my mind, like something I need to do, someone I should call, or a half-baked idea. AI works
-        out what kind of thing it is and files it in Notion. I don’t have to think about where it goes.
-      </p>
-      <p>
-        Claude sends me a short brief on weekday mornings, checks in with me in the evening, and looks back at the week
-        with me on Sundays.
+        The first version ran through Slack. I’d send a message with whatever was on my mind, like something I needed to
+        do, someone I should call, or a half-baked idea. AI would work out what kind of thing it was and file it in a
+        database. It all ran on its own server.
       </p>
     </section>
 
     <section>
-      <h2 class="section-title">The first version didn’t stick</h2>
+      <h2 class="section-title">What didn’t work</h2>
       <p>
-        It ran through Slack, with its own server and database. The trouble is, I’m not in Slack much these days. I also
-        wanted something I could open up and look through myself, as a backup. Notion does that, so I switched and shut
-        the old version down.
+        I’m not in Slack much these days. I’d built a whole system around an app I barely open. If I did it again, I’d
+        start with how I actually spend my day.
+      </p>
+      <p>I also couldn’t just open it up and look through everything myself, and I wanted that as a backup.</p>
+    </section>
+
+    <section>
+      <h2 class="section-title">What I changed</h2>
+      <p>
+        I moved everything to Notion, where I can see it all, and shut the old version down. Now I tell Claude what’s on
+        my mind, from my phone or my computer, and it files it for me.
+      </p>
+      <p>
+        I don’t have to remember to check it, either. Claude sends me a short brief on weekday mornings, checks in with
+        me in the evening, and looks back at the week with me on Sundays.
       </p>
     </section>
 
@@ -82,11 +100,6 @@ const rules = [
       <dl class="rules">
         {rules.map(({ rule, detail }) => <div><dt>{rule}</dt><dd>{detail}</dd></div>)}
       </dl>
-    </section>
-
-    <section>
-      <h2 class="section-title">What I’d do differently</h2>
-      <p>I’d start with how I actually spend my day. I built a whole system around an app I barely open.</p>
     </section>
 
     <section>
@@ -115,6 +128,8 @@ const rules = [
   .text-link { color: var(--ink); font-weight: 600; text-decoration-color: var(--glow); text-decoration-thickness: 2px; text-underline-offset: 4px; }
   .text-link:hover { color: var(--warm); }
   .brief p { margin: 14px 0 0; max-width: 65ch; }
+  .goals { margin: 14px 0 0; padding-left: 1.2em; max-width: 65ch; }
+  .goals li + li { margin-top: 8px; }
   .rules { margin: 24px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
   .rules div { background: var(--tile); border-radius: 22px; padding: 24px; }
   .rules dt { font-family: var(--font-display); font-weight: 700; font-size: 20px; line-height: 1.25; }
